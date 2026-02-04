@@ -1,0 +1,2601 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ImobiConnect Pro - Sistema para Corretores</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            /* Cores Mobile First - mais vibrantes e contrastantes */
+            --primary: #0056b3;
+            --primary-light: #4d8cff;
+            --primary-dark: #003d80;
+            --secondary: #00a8ff;
+            --accent: #00d4aa;
+            --warning: #ff9500;
+            --danger: #ff3b30;
+            --success: #34c759;
+            
+            /* Tons de cinza otimizados para mobile */
+            --gray-50: #f8f9fa;
+            --gray-100: #f1f3f5;
+            --gray-200: #e9ecef;
+            --gray-300: #dee2e6;
+            --gray-400: #adb5bd;
+            --gray-500: #6c757d;
+            --gray-600: #495057;
+            --gray-700: #343a40;
+            --gray-800: #212529;
+            --gray-900: #121416;
+            
+            /* Sombras móveis */
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+            --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.16);
+            
+            /* Bordas */
+            --radius-sm: 8px;
+            --radius: 12px;
+            --radius-lg: 16px;
+            --radius-full: 50px;
+            
+            /* Espaçamento mobile */
+            --space-xs: 4px;
+            --space-sm: 8px;
+            --space: 12px;
+            --space-md: 16px;
+            --space-lg: 20px;
+            --space-xl: 24px;
+            --space-2xl: 32px;
+            
+            /* Safe area para iPhone X+ */
+            --safe-top: env(safe-area-inset-top, 0px);
+            --safe-bottom: env(safe-area-inset-bottom, 0px);
+            --safe-left: env(safe-area-inset-left, 0px);
+            --safe-right: env(safe-area-inset-right, 0px);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            font-size: 16px;
+            height: 100%;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.5;
+            color: var(--gray-800);
+            background-color: var(--gray-100);
+            min-height: 100vh;
+            padding-top: calc(var(--safe-top) + 56px);
+            padding-bottom: calc(var(--safe-bottom) + 80px);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Container mobile */
+        .container {
+            width: 100%;
+            max-width: 100%;
+            margin: 0 auto;
+            padding: 0 var(--space-md);
+        }
+
+        /* Header Mobile - Fixed */
+        .mobile-header {
+            position: fixed;
+            top: var(--safe-top);
+            left: 0;
+            right: 0;
+            height: 56px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 var(--space-md);
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: var(--space);
+        }
+
+        .logo-circle {
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius-full);
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-weight: bold;
+            font-size: 1.2rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .header-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .header-subtitle {
+            font-size: 0.8rem;
+            opacity: 0.9;
+            display: block;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: var(--space-sm);
+        }
+
+        .header-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .header-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        /* Tabs Mobile - Scroll Horizontal */
+        .tabs-scroll-container {
+            position: sticky;
+            top: calc(var(--safe-top) + 56px);
+            background: white;
+            z-index: 900;
+            border-bottom: 1px solid var(--gray-200);
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+            padding: var(--space-sm) var(--space-md);
+        }
+
+        .tabs-scroll-container::-webkit-scrollbar {
+            display: none;
+        }
+
+        .tabs-mobile {
+            display: flex;
+            gap: var(--space-sm);
+            min-width: max-content;
+        }
+
+        .tab-mobile {
+            padding: var(--space-sm) var(--space);
+            background: var(--gray-100);
+            border-radius: var(--radius-full);
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--gray-600);
+            white-space: nowrap;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 1px solid transparent;
+        }
+
+        .tab-mobile.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            font-weight: 600;
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* Card Principal */
+        .main-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            margin: var(--space-md) 0;
+            padding: var(--space-lg);
+            box-shadow: var(--shadow);
+            border: 1px solid var(--gray-200);
+        }
+
+        /* Situation Header Mobile */
+        .situation-mobile-header {
+            display: flex;
+            align-items: center;
+            gap: var(--space);
+            margin-bottom: var(--space-lg);
+            padding-bottom: var(--space);
+            border-bottom: 2px solid var(--gray-100);
+        }
+
+        .situation-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: var(--radius);
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--accent) 100%);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .situation-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--gray-900);
+        }
+
+        .situation-subtitle {
+            font-size: 0.85rem;
+            color: var(--gray-500);
+        }
+
+        /* Form Mobile */
+        .form-group {
+            margin-bottom: var(--space-lg);
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: var(--space-sm);
+            font-weight: 600;
+            color: var(--gray-700);
+            font-size: 0.9rem;
+        }
+
+        .input-with-icon {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: var(--space);
+            color: var(--gray-400);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: var(--space) var(--space) var(--space) calc(var(--space) * 2 + 16px);
+            border: 2px solid var(--gray-300);
+            border-radius: var(--radius);
+            font-size: 1rem;
+            background: var(--gray-50);
+            color: var(--gray-800);
+            transition: all 0.2s;
+            font-family: inherit;
+            -webkit-appearance: none;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: white;
+            box-shadow: 0 0 0 3px rgba(0, 86, 179, 0.1);
+        }
+
+        .form-input::placeholder {
+            color: var(--gray-400);
+        }
+
+        /* Select Estilizado */
+        .select-wrapper {
+            position: relative;
+        }
+
+        .select-wrapper::after {
+            content: '▼';
+            position: absolute;
+            right: var(--space);
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray-500);
+            pointer-events: none;
+            font-size: 0.8rem;
+        }
+
+        /* Botões de Ação */
+        .action-buttons {
+            display: flex;
+            gap: var(--space);
+            margin-top: var(--space-xl);
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            flex: 1;
+            min-width: 120px;
+            padding: var(--space) var(--space-lg);
+            border-radius: var(--radius);
+            font-weight: 600;
+            font-size: 1rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-sm);
+            text-align: center;
+            white-space: nowrap;
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .btn-secondary {
+            background: var(--gray-100);
+            color: var(--gray-700);
+            border: 2px solid var(--gray-300);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, var(--success) 0%, #2ecc71 100%);
+            color: white;
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, var(--danger) 0%, #e74c3c 100%);
+            color: white;
+        }
+
+        .btn-small {
+            padding: var(--space-sm) var(--space);
+            font-size: 0.85rem;
+            min-width: auto;
+        }
+
+        /* Message Box Mobile */
+        .message-box-container {
+            margin: var(--space-lg) 0;
+        }
+
+        .message-toolbar-mobile {
+            display: flex;
+            gap: var(--space-sm);
+            margin-bottom: var(--space);
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            padding: var(--space-sm) 0;
+        }
+
+        .tool-btn {
+            background: var(--gray-100);
+            border: 1px solid var(--gray-300);
+            border-radius: var(--radius);
+            padding: var(--space-sm) var(--space);
+            font-size: 0.9rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: var(--space-xs);
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .message-box {
+            width: 100%;
+            min-height: 120px;
+            max-height: 200px;
+            padding: var(--space);
+            border: 2px solid var(--gray-300);
+            border-radius: var(--radius);
+            font-size: 1rem;
+            line-height: 1.5;
+            resize: vertical;
+            background: white;
+            color: var(--gray-800);
+            font-family: inherit;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .message-box:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .char-counter {
+            text-align: right;
+            font-size: 0.85rem;
+            color: var(--gray-500);
+            margin-top: var(--space-xs);
+        }
+
+        .char-counter.limit {
+            color: var(--danger);
+            font-weight: bold;
+        }
+
+        /* Media Preview Mobile */
+        .media-preview-mobile {
+            margin: var(--space-lg) 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            background: var(--gray-100);
+            display: none;
+        }
+
+        .media-preview-mobile video,
+        .media-preview-mobile audio {
+            width: 100%;
+            display: block;
+        }
+
+        /* Schedule Group Mobile */
+        .schedule-group-mobile {
+            background: var(--gray-50);
+            border-radius: var(--radius);
+            padding: var(--space-lg);
+            margin: var(--space-lg) 0;
+            border-left: 4px solid var(--primary);
+        }
+
+        .schedule-inputs {
+            display: flex;
+            gap: var(--space);
+            flex-wrap: wrap;
+        }
+
+        .schedule-inputs input {
+            flex: 1;
+            min-width: 140px;
+        }
+
+        /* Status Messages */
+        .status-message {
+            padding: var(--space);
+            border-radius: var(--radius);
+            margin: var(--space) 0;
+            display: none;
+            animation: slideIn 0.3s ease;
+        }
+
+        .status-message.show {
+            display: block;
+        }
+
+        .status-success {
+            background: #d4edda;
+            color: #155724;
+            border-left: 4px solid var(--success);
+        }
+
+        .status-error {
+            background: #f8d7da;
+            color: #721c24;
+            border-left: 4px solid var(--danger);
+        }
+
+        .status-warning {
+            background: #fff3cd;
+            color: #856404;
+            border-left: 4px solid var(--warning);
+        }
+
+        .status-info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border-left: 4px solid var(--secondary);
+        }
+
+        /* Progress Bar Mobile */
+        .progress-mobile {
+            height: 8px;
+            background: var(--gray-200);
+            border-radius: 4px;
+            overflow: hidden;
+            margin: var(--space-lg) 0;
+            display: none;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent) 0%, var(--secondary) 100%);
+            width: 0%;
+            transition: width 0.3s ease;
+            border-radius: 4px;
+        }
+
+        /* Counters Mobile */
+        .counters-mobile {
+            background: white;
+            border-radius: var(--radius);
+            padding: var(--space);
+            margin: var(--space-md) 0;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space);
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .counter-item {
+            padding: var(--space);
+            background: var(--gray-50);
+            border-radius: var(--radius-sm);
+        }
+
+        .counter-label {
+            font-size: 0.85rem;
+            color: var(--gray-600);
+            margin-bottom: var(--space-xs);
+        }
+
+        .counter-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        /* Bottom Navigation Mobile */
+        .bottom-nav {
+            position: fixed;
+            bottom: var(--safe-bottom);
+            left: 0;
+            right: 0;
+            height: 60px;
+            background: white;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            border-top: 1px solid var(--gray-200);
+            z-index: 1000;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+            padding: 0 var(--space);
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            flex: 1;
+            padding: var(--space-sm);
+            color: var(--gray-500);
+            text-decoration: none;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .nav-item.active {
+            color: var(--primary);
+        }
+
+        .nav-icon {
+            font-size: 1.25rem;
+            margin-bottom: 2px;
+        }
+
+        .nav-label {
+            font-size: 0.7rem;
+            font-weight: 500;
+        }
+
+        /* Modal Mobile */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: var(--space-md);
+            backdrop-filter: blur(4px);
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: var(--radius-lg);
+            width: 100%;
+            max-width: 400px;
+            max-height: 80vh;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            animation: modalSlideIn 0.3s ease;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .modal-header {
+            padding: var(--space-lg);
+            border-bottom: 1px solid var(--gray-200);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--gray-900);
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--gray-500);
+            cursor: pointer;
+            padding: var(--space-sm);
+        }
+
+        .modal-body {
+            padding: var(--space-lg);
+        }
+
+        /* List Mobile */
+        .list-mobile {
+            list-style: none;
+        }
+
+        .list-item {
+            padding: var(--space) var(--space-md);
+            border-bottom: 1px solid var(--gray-200);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .list-item:last-child {
+            border-bottom: none;
+        }
+
+        .list-item-title {
+            font-weight: 600;
+            color: var(--gray-800);
+        }
+
+        .list-item-subtitle {
+            font-size: 0.85rem;
+            color: var(--gray-500);
+        }
+
+        /* Animações */
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* Loading Spinner */
+        .spinner {
+            width: 24px;
+            height: 24px;
+            border: 3px solid var(--gray-200);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            display: inline-block;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Swipe Hint */
+        .swipe-hint {
+            text-align: center;
+            padding: var(--space-sm);
+            color: var(--gray-500);
+            font-size: 0.85rem;
+            animation: pulse 2s infinite;
+        }
+
+        .swipe-hint i {
+            margin: 0 var(--space-xs);
+        }
+
+        /* Dark Mode */
+        body.dark-mode {
+            background-color: var(--gray-900);
+            color: var(--gray-100);
+        }
+
+        body.dark-mode .main-card,
+        body.dark-mode .counters-mobile,
+        body.dark-mode .bottom-nav {
+            background-color: var(--gray-800);
+            border-color: var(--gray-700);
+        }
+
+        body.dark-mode .form-input {
+            background-color: var(--gray-700);
+            border-color: var(--gray-600);
+            color: var(--gray-100);
+        }
+
+        body.dark-mode .message-box {
+            background-color: var(--gray-700);
+            border-color: var(--gray-600);
+            color: var(--gray-100);
+        }
+
+        body.dark-mode .status-message {
+            background-color: var(--gray-700);
+        }
+
+        /* Touch Optimizations */
+        @media (hover: none) and (pointer: coarse) {
+            .btn, .tab-mobile, .tool-btn {
+                min-height: 44px;
+            }
+            
+            .form-input {
+                font-size: 16px; /* Previne zoom em iOS */
+            }
+        }
+
+        /* Landscape Optimizations */
+        @media (max-height: 600px) and (orientation: landscape) {
+            .main-card {
+                margin: var(--space-sm) 0;
+                padding: var(--space);
+            }
+            
+            .form-group {
+                margin-bottom: var(--space);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Mobile -->
+    <header class="mobile-header">
+        <div class="header-left">
+            <div class="logo-circle">
+                <i class="fas fa-home"></i>
+            </div>
+            <div>
+                <div class="header-title">ImobiConnect</div>
+                <div class="header-subtitle">Sistema para Corretores</div>
+            </div>
+        </div>
+        <div class="header-actions">
+            <button class="header-btn" id="theme-toggle" title="Alternar tema">
+                <i class="fas fa-moon"></i>
+            </button>
+            <button class="header-btn" id="menu-toggle" title="Menu">
+                <i class="fas fa-ellipsis-v"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Tabs Scroll -->
+    <div class="tabs-scroll-container">
+        <div class="tabs-mobile" id="tabs-container">
+            <!-- Tabs serão inseridas via JavaScript -->
+        </div>
+        <div class="swipe-hint">
+            <i class="fas fa-arrow-left"></i> Deslize para ver mais <i class="fas fa-arrow-right"></i>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Status Message -->
+        <div id="status-message" class="status-message"></div>
+
+        <!-- Progress Bar -->
+        <div id="progress-mobile" class="progress-mobile">
+            <div id="progress-bar" class="progress-bar"></div>
+        </div>
+
+        <!-- Counters -->
+        <div class="counters-mobile">
+            <div class="counter-item">
+                <div class="counter-label">Enviados Hoje</div>
+                <div id="daily-counter" class="counter-value">0</div>
+            </div>
+            <div class="counter-item">
+                <div class="counter-label">Total</div>
+                <div id="total-counter" class="counter-value">0</div>
+            </div>
+        </div>
+
+        <!-- Situations Container -->
+        <div id="situations-container">
+            <!-- Situations serão inseridas via JavaScript -->
+        </div>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+        <a href="#" class="nav-item active" data-nav="situations">
+            <i class="fas fa-comment-dots nav-icon"></i>
+            <span class="nav-label">Mensagens</span>
+        </a>
+        <a href="#" class="nav-item" data-nav="contacts">
+            <i class="fas fa-users nav-icon"></i>
+            <span class="nav-label">Contatos</span>
+        </a>
+        <a href="#" class="nav-item" data-nav="templates">
+            <i class="fas fa-file-alt nav-icon"></i>
+            <span class="nav-label">Templates</span>
+        </a>
+        <a href="#" class="nav-item" data-nav="scheduled">
+            <i class="fas fa-clock nav-icon"></i>
+            <span class="nav-label">Agendados</span>
+        </a>
+        <a href="#" class="nav-item" data-nav="history">
+            <i class="fas fa-history nav-icon"></i>
+            <span class="nav-label">Histórico</span>
+        </a>
+    </nav>
+
+    <!-- Modals -->
+    <div id="modal-overlay" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modal-title"></h3>
+                <button class="modal-close" id="modal-close">&times;</button>
+            </div>
+            <div class="modal-body" id="modal-body"></div>
+        </div>
+    </div>
+
+    <!-- Menu Modal -->
+    <div id="menu-modal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Menu</h3>
+                <button class="modal-close" onclick="closeMenu()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <ul class="list-mobile">
+                    <li class="list-item" onclick="openModal('Importar Contatos', 'contacts-modal')">
+                        <div>
+                            <div class="list-item-title">Importar Contatos</div>
+                            <div class="list-item-subtitle">CSV, Excel ou TXT</div>
+                        </div>
+                        <i class="fas fa-chevron-right"></i>
+                    </li>
+                    <li class="list-item" onclick="openModal('Exportar Dados', 'export-modal')">
+                        <div>
+                            <div class="list-item-title">Exportar Dados</div>
+                            <div class="list-item-subtitle">Backup completo</div>
+                        </div>
+                        <i class="fas fa-chevron-right"></i>
+                    </li>
+                    <li class="list-item" onclick="openModal('Configurações', 'settings-modal')">
+                        <div>
+                            <div class="list-item-title">Configurações</div>
+                            <div class="list-item-subtitle">Ajustes do sistema</div>
+                        </div>
+                        <i class="fas fa-chevron-right"></i>
+                    </li>
+                    <li class="list-item" onclick="clearAllData()">
+                        <div>
+                            <div class="list-item-title">Limpar Dados</div>
+                            <div class="list-item-subtitle">Reiniciar sistema</div>
+                        </div>
+                        <i class="fas fa-trash"></i>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // IndexedDB Configuration
+        const DB_NAME = 'ImobiConnectProDB';
+        const DB_VERSION = 1;
+        let db;
+
+        // Database stores
+        const STORES = {
+            MESSAGES: 'messages',
+            CONTACTS: 'contacts',
+            TEMPLATES: 'templates',
+            SCHEDULED: 'scheduled',
+            SETTINGS: 'settings'
+        };
+
+        // Initialize IndexedDB
+        function initDatabase() {
+            return new Promise((resolve, reject) => {
+                const request = indexedDB.open(DB_NAME, DB_VERSION);
+
+                request.onerror = (event) => {
+                    console.error('Database error:', event.target.error);
+                    reject(event.target.error);
+                };
+
+                request.onsuccess = (event) => {
+                    db = event.target.result;
+                    console.log('Database initialized');
+                    resolve(db);
+                };
+
+                request.onupgradeneeded = (event) => {
+                    const database = event.target.result;
+
+                    // Create stores if they don't exist
+                    if (!database.objectStoreNames.contains(STORES.MESSAGES)) {
+                        const messagesStore = database.createObjectStore(STORES.MESSAGES, { keyPath: 'id', autoIncrement: true });
+                        messagesStore.createIndex('date', 'date', { unique: false });
+                        messagesStore.createIndex('phone', 'phone', { unique: false });
+                    }
+
+                    if (!database.objectStoreNames.contains(STORES.CONTACTS)) {
+                        const contactsStore = database.createObjectStore(STORES.CONTACTS, { keyPath: 'id', autoIncrement: true });
+                        contactsStore.createIndex('phone', 'phone', { unique: true });
+                        contactsStore.createIndex('group', 'group', { unique: false });
+                    }
+
+                    if (!database.objectStoreNames.contains(STORES.TEMPLATES)) {
+                        const templatesStore = database.createObjectStore(STORES.TEMPLATES, { keyPath: 'id' });
+                        templatesStore.createIndex('situation', 'situation', { unique: false });
+                    }
+
+                    if (!database.objectStoreNames.contains(STORES.SCHEDULED)) {
+                        const scheduledStore = database.createObjectStore(STORES.SCHEDULED, { keyPath: 'id' });
+                        scheduledStore.createIndex('date', 'date', { unique: false });
+                        scheduledStore.createIndex('status', 'status', { unique: false });
+                    }
+
+                    if (!database.objectStoreNames.contains(STORES.SETTINGS)) {
+                        database.createObjectStore(STORES.SETTINGS, { keyPath: 'key' });
+                    }
+                };
+            });
+        }
+
+        // Database operations
+        const dbOperations = {
+            // Add item
+            add: (storeName, data) => {
+                return new Promise((resolve, reject) => {
+                    const transaction = db.transaction([storeName], 'readwrite');
+                    const store = transaction.objectStore(storeName);
+                    const request = store.add(data);
+
+                    request.onsuccess = () => resolve(request.result);
+                    request.onerror = (event) => reject(event.target.error);
+                });
+            },
+
+            // Get item by key
+            get: (storeName, key) => {
+                return new Promise((resolve, reject) => {
+                    const transaction = db.transaction([storeName], 'readonly');
+                    const store = transaction.objectStore(storeName);
+                    const request = store.get(key);
+
+                    request.onsuccess = () => resolve(request.result);
+                    request.onerror = (event) => reject(event.target.error);
+                });
+            },
+
+            // Get all items
+            getAll: (storeName, index = null, query = null) => {
+                return new Promise((resolve, reject) => {
+                    const transaction = db.transaction([storeName], 'readonly');
+                    const store = transaction.objectStore(storeName);
+                    const source = index ? store.index(index) : store;
+                    const request = query ? source.getAll(query) : source.getAll();
+
+                    request.onsuccess = () => resolve(request.result);
+                    request.onerror = (event) => reject(event.target.error);
+                });
+            },
+
+            // Update item
+            update: (storeName, data) => {
+                return new Promise((resolve, reject) => {
+                    const transaction = db.transaction([storeName], 'readwrite');
+                    const store = transaction.objectStore(storeName);
+                    const request = store.put(data);
+
+                    request.onsuccess = () => resolve(request.result);
+                    request.onerror = (event) => reject(event.target.error);
+                });
+            },
+
+            // Delete item
+            delete: (storeName, key) => {
+                return new Promise((resolve, reject) => {
+                    const transaction = db.transaction([storeName], 'readwrite');
+                    const store = transaction.objectStore(storeName);
+                    const request = store.delete(key);
+
+                    request.onsuccess = () => resolve();
+                    request.onerror = (event) => reject(event.target.error);
+                });
+            },
+
+            // Clear store
+            clear: (storeName) => {
+                return new Promise((resolve, reject) => {
+                    const transaction = db.transaction([storeName], 'readwrite');
+                    const store = transaction.objectStore(storeName);
+                    const request = store.clear();
+
+                    request.onsuccess = () => resolve();
+                    request.onerror = (event) => reject(event.target.error);
+                });
+            },
+
+            // Count items
+            count: (storeName, index = null, query = null) => {
+                return new Promise((resolve, reject) => {
+                    const transaction = db.transaction([storeName], 'readonly');
+                    const store = transaction.objectStore(storeName);
+                    const source = index ? store.index(index) : store;
+                    const request = source.count(query);
+
+                    request.onsuccess = () => resolve(request.result);
+                    request.onerror = (event) => reject(event.target.error);
+                });
+            }
+        };
+
+        // Situation definitions
+        const situations = [
+            {
+                id: 'pc',
+                title: 'Primeiro Contato',
+                subtitle: 'Contato inicial com cliente',
+                icon: 'handshake',
+                color: '#0056b3'
+            },
+            {
+                id: 'sr1',
+                title: 'Sem Resposta 1',
+                subtitle: 'Primeiro follow-up',
+                icon: 'comment-slash',
+                color: '#ff9500'
+            },
+            {
+                id: 'sr2',
+                title: 'Sem Resposta 2',
+                subtitle: 'Segundo follow-up',
+                icon: 'comment-dots',
+                color: '#ff3b30'
+            },
+            {
+                id: 'ri',
+                title: 'Resposta Inicial',
+                subtitle: 'Cliente respondeu',
+                icon: 'calendar-check',
+                color: '#34c759'
+            },
+            {
+                id: 'rf',
+                title: 'Lead Frio',
+                subtitle: 'Resgate de interesse',
+                icon: 'snowflake',
+                color: '#00a8ff'
+            },
+            {
+                id: 'ut',
+                title: 'Última Tentativa',
+                subtitle: 'Contato final',
+                icon: 'hourglass-end',
+                color: '#6c757d'
+            }
+        ];
+
+        // Default templates
+        const defaultTemplates = {
+            pc: `Olá {tudo bem|como vai}, [Nome do Cliente]?👋 Me chamo [Nome do Corretor] e vi seu interesse em [Nome do Imóvel]. Tenho informações exclusivas que podem te ajudar a encontrar o imóvel ideal! Que tal um papo {rápido|breve} para te mostrar?`,
+            sr1: `Olá [Nome do Cliente], enviamos uma mensagem sobre [Nome do Imóvel] e não tivemos retorno. Ainda tem interesse em saber mais? Posso enviar algumas opções que combinam com o que você procura {hoje|agora}!`,
+            sr2: `Oi [Nome do Cliente], sou [Nome do Corretor] e te enviei informações sobre [Nome do Imóvel]. Como não tive resposta, presumi que talvez não fosse o momento {ideal|certo}. Se ainda busca um imóvel, me diga suas preferências para eu te ajudar a encontrar a {melhor|perfeita} opção!`,
+            ri: `Ótimo, [Nome do Cliente]! Fico feliz com o seu interesse em [Nome do Imóvel]. Para entender melhor o que você busca e te apresentar as melhores opções, que tal agendarmos um rápido contato por {ligação|chamada} ou vídeo? Me diga o melhor horário para você {hoje|amanhã}!`,
+            rf: `Oi [Nome do Cliente], sou [Nome do Corretor]. Há um tempo você demonstrou interesse em imóveis como o [Nome do Imóvel]. As condições do mercado mudaram e temos {novidades|ótimas oportunidades}! Se ainda estiver procurando, posso te atualizar sem compromisso. Que tal {conversarmos|um papo rápido}?`,
+            ut: `Olá [Nome do Cliente], {tudo bem|como vai}? Me chamo [Nome do Corretor] e tentei contato sobre [Nome do Imóvel]. Como não consegui, esta é a minha {última tentativa|última mensagem}. Se ainda precisar de algo ou mudar de ideia no futuro, meus contatos estão à disposição! Boa sorte na sua {busca|jornada}!`
+        };
+
+        // App state
+        const state = {
+            currentSituation: 'pc',
+            isSending: false,
+            currentQueue: [],
+            scheduledMessages: [],
+            importedContacts: [],
+            currentContactIndex: 0,
+            dailyCount: 0,
+            totalCount: 0,
+            settings: {
+                darkMode: false,
+                interval: 5,
+                maxMessages: 50,
+                autoSave: true
+            }
+        };
+
+        // DOM Elements
+        let tabsContainer, situationsContainer, statusMessage, progressMobile, progressBar;
+        let dailyCounter, totalCounter, themeToggle, menuToggle, modalOverlay, menuModal;
+
+        // Initialize app
+        document.addEventListener('DOMContentLoaded', async () => {
+            console.log('Initializing ImobiConnect Pro Mobile...');
+
+            // Initialize database
+            try {
+                await initDatabase();
+                console.log('Database ready');
+            } catch (error) {
+                console.error('Failed to initialize database:', error);
+                showStatus('Erro ao inicializar banco de dados', 'error');
+                return;
+            }
+
+            // Get DOM elements
+            tabsContainer = document.getElementById('tabs-container');
+            situationsContainer = document.getElementById('situations-container');
+            statusMessage = document.getElementById('status-message');
+            progressMobile = document.getElementById('progress-mobile');
+            progressBar = document.getElementById('progress-bar');
+            dailyCounter = document.getElementById('daily-counter');
+            totalCounter = document.getElementById('total-counter');
+            themeToggle = document.getElementById('theme-toggle');
+            menuToggle = document.getElementById('menu-toggle');
+            modalOverlay = document.getElementById('modal-overlay');
+            menuModal = document.getElementById('menu-modal');
+
+            // Load settings
+            await loadSettings();
+
+            // Initialize UI
+            createTabs();
+            createSituations();
+            setupEventListeners();
+            loadCounters();
+            loadTemplates();
+
+            // Check for scheduled messages
+            checkScheduledMessages();
+
+            showStatus('Sistema carregado com sucesso!', 'success');
+        });
+
+        // Create tabs
+        function createTabs() {
+            tabsContainer.innerHTML = '';
+            situations.forEach(situation => {
+                const tab = document.createElement('div');
+                tab.className = 'tab-mobile';
+                tab.dataset.situation = situation.id;
+                tab.textContent = situation.title.split(' ')[0];
+                
+                if (situation.id === state.currentSituation) {
+                    tab.classList.add('active');
+                }
+
+                tab.addEventListener('click', () => switchSituation(situation.id));
+                tabsContainer.appendChild(tab);
+            });
+        }
+
+        // Create situations
+        function createSituations() {
+            situationsContainer.innerHTML = '';
+            situations.forEach(situation => {
+                const situationHTML = `
+                    <div class="main-card situation-card" id="situation-${situation.id}" style="${situation.id === state.currentSituation ? '' : 'display: none;'}">
+                        <div class="situation-mobile-header">
+                            <div class="situation-icon" style="background: ${situation.color}">
+                                <i class="fas fa-${situation.icon}"></i>
+                            </div>
+                            <div>
+                                <h2 class="situation-title">${situation.title}</h2>
+                                <p class="situation-subtitle">${situation.subtitle}</p>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Nome do Cliente</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-user input-icon"></i>
+                                <input type="text" class="form-input client-name" placeholder="Nome completo" data-situation="${situation.id}">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Telefone</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-phone input-icon"></i>
+                                <input type="tel" class="form-input phone-number" placeholder="(00) 00000-0000" data-situation="${situation.id}">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Nome do Imóvel (opcional)</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-home input-icon"></i>
+                                <input type="text" class="form-input property-name" placeholder="Ex: Residencial Verde" data-situation="${situation.id}">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Seu Nome (opcional)</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-user-tie input-icon"></i>
+                                <input type="text" class="form-input agent-name" placeholder="Seu nome" data-situation="${situation.id}">
+                            </div>
+                        </div>
+
+                        <div class="message-box-container">
+                            <label class="form-label">Mensagem Personalizada</label>
+                            <div class="message-toolbar-mobile">
+                                <button type="button" class="tool-btn" data-action="emoji">
+                                    <i class="far fa-smile"></i> Emoji
+                                </button>
+                                <button type="button" class="tool-btn" data-action="bold">
+                                    <i class="fas fa-bold"></i>
+                                </button>
+                                <button type="button" class="tool-btn" data-action="italic">
+                                    <i class="fas fa-italic"></i>
+                                </button>
+                                <button type="button" class="tool-btn" data-action="variables">
+                                    <i class="fas fa-code"></i> Variáveis
+                                </button>
+                            </div>
+                            <div class="message-box" contenteditable="true" data-situation="${situation.id}">
+                                ${defaultTemplates[situation.id]}
+                            </div>
+                            <div class="char-counter" data-situation="${situation.id}">0/1000</div>
+                        </div>
+
+                        <div class="schedule-group-mobile">
+                            <label class="form-label">Agendar Envio (opcional)</label>
+                            <div class="schedule-inputs">
+                                <input type="date" class="form-input schedule-date" data-situation="${situation.id}">
+                                <input type="time" class="form-input schedule-time" data-situation="${situation.id}">
+                            </div>
+                        </div>
+
+                        <div class="media-preview-mobile" data-situation="${situation.id}">
+                            <!-- Media preview will be inserted here -->
+                        </div>
+
+                        <div class="action-buttons">
+                            <button type="button" class="btn btn-secondary btn-small" data-action="import" data-situation="${situation.id}">
+                                <i class="fas fa-file-import"></i> Importar
+                            </button>
+                            <button type="button" class="btn btn-success btn-small" data-action="save-template" data-situation="${situation.id}">
+                                <i class="far fa-save"></i> Salvar
+                            </button>
+                            <button type="button" class="btn btn-primary" data-action="send" data-situation="${situation.id}">
+                                <i class="fab fa-whatsapp"></i> Enviar
+                            </button>
+                            <button type="button" class="btn btn-danger" data-action="cancel" data-situation="${situation.id}" style="display: none;">
+                                <i class="fas fa-times"></i> Cancelar
+                            </button>
+                        </div>
+                    </div>
+                `;
+
+                situationsContainer.innerHTML += situationHTML;
+            });
+
+            // Setup message box counters
+            document.querySelectorAll('.message-box').forEach(box => {
+                const situationId = box.dataset.situation;
+                const counter = document.querySelector(`.char-counter[data-situation="${situationId}"]`);
+                
+                box.addEventListener('input', () => {
+                    const text = box.textContent || box.innerText;
+                    const count = text.length;
+                    counter.textContent = `${count}/1000`;
+                    
+                    if (count > 1000) {
+                        counter.classList.add('limit');
+                    } else {
+                        counter.classList.remove('limit');
+                    }
+                });
+
+                // Trigger initial count
+                box.dispatchEvent(new Event('input'));
+            });
+        }
+
+        // Switch situation
+        function switchSituation(situationId) {
+            state.currentSituation = situationId;
+
+            // Update tabs
+            document.querySelectorAll('.tab-mobile').forEach(tab => {
+                tab.classList.toggle('active', tab.dataset.situation === situationId);
+            });
+
+            // Update situations visibility
+            document.querySelectorAll('.situation-card').forEach(card => {
+                card.style.display = card.id === `situation-${situationId}` ? 'block' : 'none';
+            });
+
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        // Setup event listeners
+        function setupEventListeners() {
+            // Theme toggle
+            themeToggle.addEventListener('click', toggleTheme);
+
+            // Menu toggle
+            menuToggle.addEventListener('click', () => {
+                menuModal.style.display = 'flex';
+            });
+
+            // Modal close
+            document.getElementById('modal-close').addEventListener('click', closeModal);
+            modalOverlay.addEventListener('click', (e) => {
+                if (e.target === modalOverlay) closeModal();
+            });
+
+            // Bottom navigation
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const nav = item.dataset.nav;
+                    
+                    // Update active state
+                    document.querySelectorAll('.nav-item').forEach(navItem => {
+                        navItem.classList.remove('active');
+                    });
+                    item.classList.add('active');
+
+                    // Handle navigation
+                    switch (nav) {
+                        case 'contacts':
+                            openModal('Gerenciar Contatos', 'contacts-management');
+                            break;
+                        case 'templates':
+                            openModal('Gerenciar Templates', 'templates-management');
+                            break;
+                        case 'scheduled':
+                            openModal('Mensagens Agendadas', 'scheduled-management');
+                            break;
+                        case 'history':
+                            openModal('Histórico de Envios', 'history-management');
+                            break;
+                    }
+                });
+            });
+
+            // Action buttons
+            document.addEventListener('click', async (e) => {
+                const button = e.target.closest('[data-action]');
+                if (!button) return;
+
+                const action = button.dataset.action;
+                const situationId = button.dataset.situation || state.currentSituation;
+
+                switch (action) {
+                    case 'send':
+                        await sendMessage(situationId);
+                        break;
+                    case 'cancel':
+                        cancelSending();
+                        break;
+                    case 'save-template':
+                        saveTemplate(situationId);
+                        break;
+                    case 'import':
+                        importContacts(situationId);
+                        break;
+                    case 'emoji':
+                        insertEmoji(situationId);
+                        break;
+                    case 'bold':
+                        formatText(situationId, 'bold');
+                        break;
+                    case 'italic':
+                        formatText(situationId, 'italic');
+                        break;
+                    case 'variables':
+                        showVariables(situationId);
+                        break;
+                }
+            });
+
+            // Form inputs
+            document.querySelectorAll('.form-input').forEach(input => {
+                input.addEventListener('focus', () => {
+                    input.parentElement.classList.add('focused');
+                });
+
+                input.addEventListener('blur', () => {
+                    input.parentElement.classList.remove('focused');
+                });
+
+                // Phone formatting
+                if (input.classList.contains('phone-number')) {
+                    input.addEventListener('input', formatPhoneInput);
+                }
+            });
+        }
+
+        // Format phone input
+        function formatPhoneInput(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            
+            if (value.length > 11) {
+                value = value.substring(0, 11);
+            }
+
+            if (value.length > 10) {
+                value = value.replace(/^(\d{2})(\d{5})(\d{4}).*/, '($1) $2-$3');
+            } else if (value.length > 6) {
+                value = value.replace(/^(\d{2})(\d{4})(\d{0,4}).*/, '($1) $2-$3');
+            } else if (value.length > 2) {
+                value = value.replace(/^(\d{2})(\d{0,5})/, '($1) $2');
+            } else if (value.length > 0) {
+                value = value.replace(/^(\d*)/, '($1');
+            }
+
+            e.target.value = value;
+        }
+
+        // Send message
+        async function sendMessage(situationId) {
+            if (state.isSending) {
+                showStatus('Já existe um envio em andamento', 'warning');
+                return;
+            }
+
+            const card = document.getElementById(`situation-${situationId}`);
+            const nameInput = card.querySelector('.client-name');
+            const phoneInput = card.querySelector('.phone-number');
+            const propertyInput = card.querySelector('.property-name');
+            const agentInput = card.querySelector('.agent-name');
+            const messageBox = card.querySelector('.message-box');
+            const scheduleDate = card.querySelector('.schedule-date');
+            const scheduleTime = card.querySelector('.schedule-time');
+
+            // Validation
+            if (!nameInput.value.trim() || !phoneInput.value.trim()) {
+                showStatus('Preencha nome e telefone', 'error');
+                return;
+            }
+
+            if (!messageBox.textContent.trim()) {
+                showStatus('Digite uma mensagem', 'error');
+                return;
+            }
+
+            const phone = phoneInput.value.replace(/\D/g, '');
+            if (phone.length < 10) {
+                showStatus('Telefone inválido', 'error');
+                return;
+            }
+
+            // Check if scheduled
+            if (scheduleDate.value && scheduleTime.value) {
+                await scheduleMessage(situationId);
+                return;
+            }
+
+            state.isSending = true;
+            updateUIForSending(situationId, true);
+
+            // Prepare message
+            const message = processMessage(
+                messageBox.innerHTML,
+                nameInput.value.split(' ')[0],
+                propertyInput.value,
+                agentInput.value || 'Corretor'
+            );
+
+            // Open WhatsApp
+            try {
+                await openWhatsApp(phone, message);
+                
+                // Save to history
+                await saveToHistory({
+                    situation: situationId,
+                    name: nameInput.value,
+                    phone: phone,
+                    message: message.substring(0, 200),
+                    date: new Date().toISOString(),
+                    status: 'sent'
+                });
+
+                // Update counters
+                state.dailyCount++;
+                state.totalCount++;
+                updateCounters();
+
+                showStatus('Mensagem enviada com sucesso!', 'success');
+                
+                // Clear form
+                nameInput.value = '';
+                phoneInput.value = '';
+                propertyInput.value = '';
+
+            } catch (error) {
+                console.error('Send error:', error);
+                showStatus('Erro ao enviar mensagem', 'error');
+            } finally {
+                state.isSending = false;
+                updateUIForSending(situationId, false);
+            }
+        }
+
+        // Schedule message
+        async function scheduleMessage(situationId) {
+            const card = document.getElementById(`situation-${situationId}`);
+            const nameInput = card.querySelector('.client-name');
+            const phoneInput = card.querySelector('.phone-number');
+            const propertyInput = card.querySelector('.property-name');
+            const agentInput = card.querySelector('.agent-name');
+            const messageBox = card.querySelector('.message-box');
+            const scheduleDate = card.querySelector('.schedule-date');
+            const scheduleTime = card.querySelector('.schedule-time');
+
+            const scheduledDate = new Date(`${scheduleDate.value}T${scheduleTime.value}`);
+            
+            const scheduledMessage = {
+                id: `sch_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`,
+                situation: situationId,
+                name: nameInput.value,
+                phone: phoneInput.value.replace(/\D/g, ''),
+                message: messageBox.innerHTML,
+                property: propertyInput.value,
+                agent: agentInput.value || 'Corretor',
+                scheduledDate: scheduledDate.toISOString(),
+                status: 'pending',
+                createdAt: new Date().toISOString()
+            };
+
+            try {
+                await dbOperations.add(STORES.SCHEDULED, scheduledMessage);
+                
+                // Clear form
+                nameInput.value = '';
+                phoneInput.value = '';
+                propertyInput.value = '';
+                scheduleDate.value = '';
+                scheduleTime.value = '';
+
+                showStatus(`Mensagem agendada para ${scheduledDate.toLocaleString('pt-BR')}`, 'success');
+            } catch (error) {
+                console.error('Schedule error:', error);
+                showStatus('Erro ao agendar mensagem', 'error');
+            }
+        }
+
+        // Check scheduled messages
+        async function checkScheduledMessages() {
+            const now = new Date();
+            const scheduled = await dbOperations.getAll(STORES.SCHEDULED, 'status', 'pending');
+            
+            for (const message of scheduled) {
+                const scheduledDate = new Date(message.scheduledDate);
+                
+                if (scheduledDate <= now) {
+                    // Send scheduled message
+                    try {
+                        const processedMessage = processMessage(
+                            message.message,
+                            message.name.split(' ')[0],
+                            message.property,
+                            message.agent
+                        );
+
+                        await openWhatsApp(message.phone, processedMessage);
+                        
+                        // Update status
+                        message.status = 'sent';
+                        message.sentDate = new Date().toISOString();
+                        await dbOperations.update(STORES.SCHEDULED, message);
+
+                        // Save to history
+                        await saveToHistory({
+                            situation: message.situation,
+                            name: message.name,
+                            phone: message.phone,
+                            message: processedMessage.substring(0, 200),
+                            date: new Date().toISOString(),
+                            status: 'sent',
+                            scheduled: true
+                        });
+
+                        // Update counters
+                        state.dailyCount++;
+                        state.totalCount++;
+                        updateCounters();
+
+                        console.log(`Scheduled message sent: ${message.id}`);
+                    } catch (error) {
+                        console.error('Failed to send scheduled message:', error);
+                        message.status = 'failed';
+                        await dbOperations.update(STORES.SCHEDULED, message);
+                    }
+                }
+            }
+        }
+
+        // Open WhatsApp
+        function openWhatsApp(phone, message) {
+            return new Promise((resolve, reject) => {
+                const cleanedPhone = phone.replace(/\D/g, '');
+                const encodedMessage = encodeURIComponent(message);
+                const webUrl = `https://web.whatsapp.com/send?phone=${cleanedPhone}&text=${encodedMessage}`;
+                const appUrl = `whatsapp://send?phone=${cleanedPhone}&text=${encodedMessage}`;
+                
+                // Try to open app first
+                window.location.href = appUrl;
+                
+                // Fallback to web after delay
+                setTimeout(() => {
+                    window.open(webUrl, '_blank');
+                    resolve();
+                }, 1000);
+            });
+        }
+
+        // Process message with spintax and variables
+        function processMessage(template, clientName, propertyName, agentName) {
+            let message = template;
+            
+            // Replace variables
+            message = message.replace(/\[Nome do Cliente\]/gi, clientName || '');
+            message = message.replace(/\[Nome do Imóvel\]/gi, propertyName || '');
+            message = message.replace(/\[Nome do Corretor\]/gi, agentName || '');
+            
+            // Process spintax {option1|option2}
+            message = message.replace(/\{([^{}]+)\}/g, (match, p1) => {
+                const options = p1.split('|');
+                return options[Math.floor(Math.random() * options.length)];
+            });
+            
+            // Remove any remaining variables
+            message = message.replace(/\[.*?\]/g, '');
+            
+            return message;
+        }
+
+        // Save template
+        async function saveTemplate(situationId) {
+            const card = document.getElementById(`situation-${situationId}`);
+            const messageBox = card.querySelector('.message-box');
+            
+            const template = {
+                id: `template_${situationId}`,
+                situation: situationId,
+                content: messageBox.innerHTML,
+                updatedAt: new Date().toISOString()
+            };
+
+            try {
+                await dbOperations.update(STORES.TEMPLATES, template);
+                showStatus('Template salvo com sucesso!', 'success');
+            } catch (error) {
+                console.error('Save template error:', error);
+                showStatus('Erro ao salvar template', 'error');
+            }
+        }
+
+        // Load templates
+        async function loadTemplates() {
+            try {
+                const templates = await dbOperations.getAll(STORES.TEMPLATES);
+                
+                templates.forEach(template => {
+                    const messageBox = document.querySelector(`.message-box[data-situation="${template.situation}"]`);
+                    if (messageBox) {
+                        messageBox.innerHTML = template.content;
+                        messageBox.dispatchEvent(new Event('input'));
+                    }
+                });
+            } catch (error) {
+                console.error('Load templates error:', error);
+            }
+        }
+
+        // Import contacts
+        async function importContacts(situationId) {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = '.csv,.txt,.xlsx,.xls';
+            
+            input.onchange = async (e) => {
+                const file = e.target.files[0];
+                if (!file) return;
+
+                try {
+                    const contacts = await parseContactFile(file);
+                    state.importedContacts = contacts;
+                    state.currentContactIndex = 0;
+                    
+                    if (contacts.length > 0) {
+                        loadNextContact(situationId);
+                        showStatus(`${contacts.length} contatos importados`, 'success');
+                    } else {
+                        showStatus('Nenhum contato válido encontrado', 'warning');
+                    }
+                } catch (error) {
+                    console.error('Import error:', error);
+                    showStatus('Erro ao importar contatos', 'error');
+                }
+            };
+
+            input.click();
+        }
+
+        // Parse contact file
+        function parseContactFile(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                
+                reader.onload = (e) => {
+                    try {
+                        const content = e.target.result;
+                        const lines = content.split('\n').filter(line => line.trim());
+                        const contacts = [];
+                        
+                        for (const line of lines) {
+                            const parts = line.split(/[,;\t]/).map(part => part.trim().replace(/"/g, ''));
+                            
+                            if (parts.length >= 2) {
+                                const name = parts[0];
+                                const phone = parts[1].replace(/\D/g, '');
+                                
+                                if (name && phone.length >= 10) {
+                                    contacts.push({ name, phone });
+                                }
+                            }
+                        }
+                        
+                        resolve(contacts);
+                    } catch (error) {
+                        reject(error);
+                    }
+                };
+                
+                reader.onerror = reject;
+                
+                if (file.name.endsWith('.csv') || file.name.endsWith('.txt')) {
+                    reader.readAsText(file);
+                } else {
+                    // For Excel files, we'd need a library like SheetJS
+                    showStatus('Arquivo Excel requer biblioteca adicional', 'warning');
+                    resolve([]);
+                }
+            });
+        }
+
+        // Load next contact
+        function loadNextContact(situationId) {
+            if (state.currentContactIndex >= state.importedContacts.length) {
+                state.currentContactIndex = 0;
+                showStatus('Todos os contatos foram processados', 'info');
+                return;
+            }
+
+            const contact = state.importedContacts[state.currentContactIndex];
+            const card = document.getElementById(`situation-${situationId}`);
+            
+            if (card) {
+                const nameInput = card.querySelector('.client-name');
+                const phoneInput = card.querySelector('.phone-number');
+                
+                nameInput.value = contact.name;
+                phoneInput.value = contact.phone;
+                phoneInput.dispatchEvent(new Event('input'));
+                
+                state.currentContactIndex++;
+            }
+        }
+
+        // Insert emoji
+        function insertEmoji(situationId) {
+            const emojis = ['😊', '👋', '💼', '🏠', '💰', '📞', '✅', '⭐', '🚀', '💡'];
+            const randomEmoji = emojis[Math.floor(Math.random() * emojis.length)];
+            
+            const messageBox = document.querySelector(`.message-box[data-situation="${situationId}"]`);
+            if (messageBox) {
+                const selection = window.getSelection();
+                const range = selection.getRangeAt(0);
+                range.deleteContents();
+                range.insertNode(document.createTextNode(randomEmoji));
+                messageBox.dispatchEvent(new Event('input'));
+            }
+        }
+
+        // Format text
+        function formatText(situationId, format) {
+            const messageBox = document.querySelector(`.message-box[data-situation="${situationId}"]`);
+            if (messageBox) {
+                document.execCommand(format, false, null);
+                messageBox.dispatchEvent(new Event('input'));
+            }
+        }
+
+        // Show variables
+        function showVariables(situationId) {
+            const variables = [
+                '[Nome do Cliente]',
+                '[Nome do Imóvel]',
+                '[Nome do Corretor]',
+                '[Data]',
+                '[Telefone]'
+            ];
+
+            const modalBody = `
+                <p>Clique em uma variável para inserir:</p>
+                <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px;">
+                    ${variables.map(v => `<button class="btn btn-secondary btn-small" onclick="insertVariable('${situationId}', '${v}')">${v}</button>`).join('')}
+                </div>
+            `;
+
+            openModal('Variáveis Disponíveis', modalBody);
+        }
+
+        // Insert variable
+        function insertVariable(situationId, variable) {
+            const messageBox = document.querySelector(`.message-box[data-situation="${situationId}"]`);
+            if (messageBox) {
+                const selection = window.getSelection();
+                const range = selection.getRangeAt(0);
+                range.deleteContents();
+                range.insertNode(document.createTextNode(variable));
+                messageBox.dispatchEvent(new Event('input'));
+                closeModal();
+            }
+        }
+
+        // Cancel sending
+        function cancelSending() {
+            state.isSending = false;
+            updateUIForSending(state.currentSituation, false);
+            showStatus('Envio cancelado', 'warning');
+        }
+
+        // Update UI for sending state
+        function updateUIForSending(situationId, isSending) {
+            const card = document.getElementById(`situation-${situationId}`);
+            if (!card) return;
+
+            const sendBtn = card.querySelector('[data-action="send"]');
+            const cancelBtn = card.querySelector('[data-action="cancel"]');
+            const inputs = card.querySelectorAll('.form-input, .message-box');
+
+            if (isSending) {
+                sendBtn.style.display = 'none';
+                cancelBtn.style.display = 'flex';
+                inputs.forEach(input => input.disabled = true);
+                progressMobile.style.display = 'block';
+                
+                // Animate progress bar
+                let progress = 0;
+                const interval = setInterval(() => {
+                    if (!state.isSending) {
+                        clearInterval(interval);
+                        return;
+                    }
+                    progress = Math.min(progress + 10, 90);
+                    progressBar.style.width = `${progress}%`;
+                }, 500);
+            } else {
+                sendBtn.style.display = 'flex';
+                cancelBtn.style.display = 'none';
+                inputs.forEach(input => input.disabled = false);
+                progressMobile.style.display = 'none';
+                progressBar.style.width = '0%';
+            }
+        }
+
+        // Save to history
+        async function saveToHistory(data) {
+            try {
+                await dbOperations.add(STORES.MESSAGES, data);
+            } catch (error) {
+                console.error('Save history error:', error);
+            }
+        }
+
+        // Load counters
+        async function loadCounters() {
+            try {
+                // Daily count (today)
+                const today = new Date().toISOString().split('T')[0];
+                const messages = await dbOperations.getAll(STORES.MESSAGES);
+                
+                state.dailyCount = messages.filter(msg => 
+                    msg.date && msg.date.startsWith(today) && msg.status === 'sent'
+                ).length;
+                
+                state.totalCount = messages.filter(msg => 
+                    msg.status === 'sent'
+                ).length;
+                
+                updateCounters();
+            } catch (error) {
+                console.error('Load counters error:', error);
+            }
+        }
+
+        // Update counters display
+        function updateCounters() {
+            dailyCounter.textContent = state.dailyCount;
+            totalCounter.textContent = state.totalCount;
+        }
+
+        // Toggle theme
+        function toggleTheme() {
+            state.settings.darkMode = !state.settings.darkMode;
+            document.body.classList.toggle('dark-mode', state.settings.darkMode);
+            
+            const icon = themeToggle.querySelector('i');
+            icon.className = state.settings.darkMode ? 'fas fa-sun' : 'fas fa-moon';
+            
+            saveSettings();
+        }
+
+        // Load settings
+        async function loadSettings() {
+            try {
+                const settings = await dbOperations.get(STORES.SETTINGS, 'appSettings');
+                if (settings) {
+                    state.settings = { ...state.settings, ...settings.value };
+                    
+                    // Apply settings
+                    if (state.settings.darkMode) {
+                        document.body.classList.add('dark-mode');
+                        const icon = themeToggle.querySelector('i');
+                        if (icon) icon.className = 'fas fa-sun';
+                    }
+                }
+            } catch (error) {
+                console.error('Load settings error:', error);
+            }
+        }
+
+        // Save settings
+        async function saveSettings() {
+            try {
+                await dbOperations.update(STORES.SETTINGS, {
+                    key: 'appSettings',
+                    value: state.settings,
+                    updatedAt: new Date().toISOString()
+                });
+            } catch (error) {
+                console.error('Save settings error:', error);
+            }
+        }
+
+        // Show status message
+        function showStatus(message, type = 'info') {
+            statusMessage.textContent = message;
+            statusMessage.className = `status-message status-${type} show`;
+            
+            setTimeout(() => {
+                statusMessage.classList.remove('show');
+            }, 3000);
+        }
+
+        // Open modal
+        function openModal(title, content) {
+            if (typeof content === 'string' && !content.includes('<')) {
+                // If content is an ID, get the actual content
+                const modalBody = document.getElementById(content);
+                if (modalBody) {
+                    content = modalBody.innerHTML;
+                }
+            }
+
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-body').innerHTML = content;
+            modalOverlay.style.display = 'flex';
+        }
+
+        // Close modal
+        function closeModal() {
+            modalOverlay.style.display = 'none';
+        }
+
+        // Close menu
+        function closeMenu() {
+            menuModal.style.display = 'none';
+        }
+
+        // Clear all data
+        async function clearAllData() {
+            if (confirm('Tem certeza que deseja limpar todos os dados? Esta ação não pode ser desfeita.')) {
+                try {
+                    await Promise.all([
+                        dbOperations.clear(STORES.MESSAGES),
+                        dbOperations.clear(STORES.CONTACTS),
+                        dbOperations.clear(STORES.SCHEDULED),
+                        dbOperations.clear(STORES.TEMPLATES)
+                    ]);
+                    
+                    state.dailyCount = 0;
+                    state.totalCount = 0;
+                    updateCounters();
+                    
+                    showStatus('Todos os dados foram limpos', 'success');
+                    closeMenu();
+                } catch (error) {
+                    console.error('Clear data error:', error);
+                    showStatus('Erro ao limpar dados', 'error');
+                }
+            }
+        }
+
+        // Export data
+        async function exportData() {
+            try {
+                const data = {
+                    messages: await dbOperations.getAll(STORES.MESSAGES),
+                    contacts: await dbOperations.getAll(STORES.CONTACTS),
+                    templates: await dbOperations.getAll(STORES.TEMPLATES),
+                    scheduled: await dbOperations.getAll(STORES.SCHEDULED),
+                    settings: await dbOperations.getAll(STORES.SETTINGS),
+                    exportDate: new Date().toISOString()
+                };
+
+                const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `imobiconnect_backup_${new Date().toISOString().split('T')[0]}.json`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+
+                showStatus('Backup exportado com sucesso', 'success');
+            } catch (error) {
+                console.error('Export error:', error);
+                showStatus('Erro ao exportar backup', 'error');
+            }
+        }
+
+        // Import data
+        async function importData() {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = '.json';
+            
+            input.onchange = async (e) => {
+                const file = e.target.files[0];
+                if (!file) return;
+
+                const reader = new FileReader();
+                
+                reader.onload = async (e) => {
+                    try {
+                        const data = JSON.parse(e.target.result);
+                        
+                        // Clear existing data
+                        await Promise.all([
+                            dbOperations.clear(STORES.MESSAGES),
+                            dbOperations.clear(STORES.CONTACTS),
+                            dbOperations.clear(STORES.TEMPLATES),
+                            dbOperations.clear(STORES.SCHEDULED),
+                            dbOperations.clear(STORES.SETTINGS)
+                        ]);
+
+                        // Import data
+                        const promises = [];
+                        
+                        if (data.messages) {
+                            for (const message of data.messages) {
+                                promises.push(dbOperations.add(STORES.MESSAGES, message));
+                            }
+                        }
+                        
+                        if (data.contacts) {
+                            for (const contact of data.contacts) {
+                                promises.push(dbOperations.add(STORES.CONTACTS, contact));
+                            }
+                        }
+                        
+                        if (data.templates) {
+                            for (const template of data.templates) {
+                                promises.push(dbOperations.add(STORES.TEMPLATES, template));
+                            }
+                        }
+                        
+                        if (data.scheduled) {
+                            for (const scheduled of data.scheduled) {
+                                promises.push(dbOperations.add(STORES.SCHEDULED, scheduled));
+                            }
+                        }
+                        
+                        if (data.settings) {
+                            for (const setting of data.settings) {
+                                promises.push(dbOperations.add(STORES.SETTINGS, setting));
+                            }
+                        }
+
+                        await Promise.all(promises);
+                        
+                        // Reload counters and templates
+                        loadCounters();
+                        loadTemplates();
+                        
+                        showStatus('Backup importado com sucesso', 'success');
+                    } catch (error) {
+                        console.error('Import error:', error);
+                        showStatus('Erro ao importar backup', 'error');
+                    }
+                };
+                
+                reader.readAsText(file);
+            };
+
+            input.click();
+        }
+
+        // Modal content templates
+        const modalTemplates = {
+            'contacts-management': `
+                <div>
+                    <h4>Importar Contatos</h4>
+                    <p>Formato aceito: CSV, TXT (nome,telefone)</p>
+                    <button class="btn btn-primary" onclick="importContacts('${state.currentSituation}')">
+                        <i class="fas fa-file-import"></i> Importar Arquivo
+                    </button>
+                    
+                    <h4 style="margin-top: 20px;">Contatos Importados</h4>
+                    <div id="contacts-list" style="max-height: 200px; overflow-y: auto;">
+                        Carregando...
+                    </div>
+                    
+                    <div class="action-buttons" style="margin-top: 20px;">
+                        <button class="btn btn-success" onclick="loadNextContact('${state.currentSituation}')">
+                            <i class="fas fa-forward"></i> Próximo
+                        </button>
+                        <button class="btn btn-secondary" onclick="state.currentContactIndex = 0; loadNextContact('${state.currentSituation}')">
+                            <i class="fas fa-redo"></i> Reiniciar
+                        </button>
+                    </div>
+                </div>
+            `,
+            
+            'templates-management': `
+                <div>
+                    <h4>Meus Templates</h4>
+                    <div id="templates-list">
+                        Carregando...
+                    </div>
+                    
+                    <div class="action-buttons" style="margin-top: 20px;">
+                        <button class="btn btn-primary" onclick="exportTemplates()">
+                            <i class="fas fa-file-export"></i> Exportar
+                        </button>
+                        <button class="btn btn-secondary" onclick="importTemplates()">
+                            <i class="fas fa-file-import"></i> Importar
+                        </button>
+                    </div>
+                </div>
+            `,
+            
+            'scheduled-management': `
+                <div>
+                    <h4>Mensagens Agendadas</h4>
+                    <div id="scheduled-list">
+                        Carregando...
+                    </div>
+                </div>
+            `,
+            
+            'history-management': `
+                <div>
+                    <h4>Histórico de Envios</h4>
+                    <div id="history-list">
+                        Carregando...
+                    </div>
+                    
+                    <div class="action-buttons" style="margin-top: 20px;">
+                        <button class="btn btn-primary" onclick="exportData()">
+                            <i class="fas fa-file-export"></i> Exportar
+                        </button>
+                        <button class="btn btn-secondary" onclick="importData()">
+                            <i class="fas fa-file-import"></i> Importar
+                        </button>
+                    </div>
+                </div>
+            `,
+            
+            'export-modal': `
+                <div>
+                    <h4>Exportar Dados</h4>
+                    <p>Exporte todos os seus dados para backup:</p>
+                    <ul style="margin: 10px 0 20px 20px;">
+                        <li>Histórico de mensagens</li>
+                        <li>Lista de contatos</li>
+                        <li>Templates salvos</li>
+                        <li>Mensagens agendadas</li>
+                        <li>Configurações</li>
+                    </ul>
+                    <button class="btn btn-primary" onclick="exportData()">
+                        <i class="fas fa-download"></i> Exportar Backup
+                    </button>
+                    
+                    <h4 style="margin-top: 20px;">Importar Dados</h4>
+                    <p>Restaurar dados de um backup anterior:</p>
+                    <button class="btn btn-secondary" onclick="importData()">
+                        <i class="fas fa-upload"></i> Importar Backup
+                    </button>
+                </div>
+            `,
+            
+            'settings-modal': `
+                <div>
+                    <h4>Configurações</h4>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Intervalo entre envios (segundos)</label>
+                        <input type="range" class="form-input" min="1" max="30" value="${state.settings.interval}" 
+                               onchange="state.settings.interval = this.value; saveSettings();">
+                        <div style="text-align: center; margin-top: 5px;">${state.settings.interval}s</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Limite de envios diários</label>
+                        <input type="number" class="form-input" value="${state.settings.maxMessages}" 
+                               onchange="state.settings.maxMessages = this.value; saveSettings();">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label style="display: flex; align-items: center; gap: 10px;">
+                            <input type="checkbox" ${state.settings.autoSave ? 'checked' : ''} 
+                                   onchange="state.settings.autoSave = this.checked; saveSettings();">
+                            Salvar automaticamente
+                        </label>
+                    </div>
+                    
+                    <div class="action-buttons">
+                        <button class="btn btn-primary" onclick="saveSettings(); showStatus('Configurações salvas', 'success'); closeModal();">
+                            Salvar
+                        </button>
+                    </div>
+                </div>
+            `
+        };
+
+        // Load modal content dynamically
+        document.addEventListener('click', (e) => {
+            if (e.target.closest('[onclick*="openModal"]')) {
+                const match = e.target.closest('[onclick*="openModal"]').getAttribute('onclick').match(/openModal\('([^']+)', '([^']+)'\)/);
+                if (match) {
+                    const [, title, contentId] = match;
+                    if (modalTemplates[contentId]) {
+                        openModal(title, modalTemplates[contentId]);
+                        
+                        // Load dynamic content
+                        setTimeout(() => {
+                            if (contentId === 'contacts-management') {
+                                loadContactsList();
+                            } else if (contentId === 'templates-management') {
+                                loadTemplatesList();
+                            } else if (contentId === 'scheduled-management') {
+                                loadScheduledList();
+                            } else if (contentId === 'history-management') {
+                                loadHistoryList();
+                            }
+                        }, 100);
+                    }
+                }
+            }
+        });
+
+        // Load contacts list
+        async function loadContactsList() {
+            const list = document.getElementById('contacts-list');
+            if (!list) return;
+
+            try {
+                const contacts = state.importedContacts;
+                
+                if (contacts.length === 0) {
+                    list.innerHTML = '<p style="text-align: center; color: var(--gray-500);">Nenhum contato importado</p>';
+                    return;
+                }
+
+                let html = '';
+                contacts.forEach((contact, index) => {
+                    const isCurrent = index === state.currentContactIndex - 1;
+                    html += `
+                        <div class="list-item ${isCurrent ? 'active' : ''}" style="background: ${isCurrent ? 'var(--gray-100)' : 'transparent'};">
+                            <div>
+                                <div class="list-item-title">${contact.name}</div>
+                                <div class="list-item-subtitle">${contact.phone}</div>
+                            </div>
+                            ${isCurrent ? '<i class="fas fa-check" style="color: var(--success);"></i>' : ''}
+                        </div>
+                    `;
+                });
+
+                list.innerHTML = html;
+            } catch (error) {
+                console.error('Load contacts list error:', error);
+                list.innerHTML = '<p style="color: var(--danger);">Erro ao carregar contatos</p>';
+            }
+        }
+
+        // Load templates list
+        async function loadTemplatesList() {
+            const list = document.getElementById('templates-list');
+            if (!list) return;
+
+            try {
+                const templates = await dbOperations.getAll(STORES.TEMPLATES);
+                
+                if (templates.length === 0) {
+                    list.innerHTML = '<p style="text-align: center; color: var(--gray-500);">Nenhum template salvo</p>';
+                    return;
+                }
+
+                let html = '';
+                templates.forEach(template => {
+                    const situation = situations.find(s => s.id === template.situation);
+                    html += `
+                        <div class="list-item" onclick="loadTemplate('${template.situation}')">
+                            <div>
+                                <div class="list-item-title">${situation ? situation.title : template.situation}</div>
+                                <div class="list-item-subtitle">${template.content.substring(0, 50)}...</div>
+                            </div>
+                            <i class="fas fa-chevron-right"></i>
+                        </div>
+                    `;
+                });
+
+                list.innerHTML = html;
+            } catch (error) {
+                console.error('Load templates list error:', error);
+                list.innerHTML = '<p style="color: var(--danger);">Erro ao carregar templates</p>';
+            }
+        }
+
+        // Load template
+        function loadTemplate(situationId) {
+            const messageBox = document.querySelector(`.message-box[data-situation="${situationId}"]`);
+            if (messageBox) {
+                switchSituation(situationId);
+                closeModal();
+            }
+        }
+
+        // Load scheduled list
+        async function loadScheduledList() {
+            const list = document.getElementById('scheduled-list');
+            if (!list) return;
+
+            try {
+                const scheduled = await dbOperations.getAll(STORES.SCHEDULED, 'status', 'pending');
+                
+                if (scheduled.length === 0) {
+                    list.innerHTML = '<p style="text-align: center; color: var(--gray-500);">Nenhuma mensagem agendada</p>';
+                    return;
+                }
+
+                let html = '';
+                scheduled.forEach(item => {
+                    const scheduledDate = new Date(item.scheduledDate);
+                    const situation = situations.find(s => s.id === item.situation);
+                    
+                    html += `
+                        <div class="list-item">
+                            <div>
+                                <div class="list-item-title">${item.name}</div>
+                                <div class="list-item-subtitle">
+                                    ${situation ? situation.title : item.situation} • 
+                                    ${scheduledDate.toLocaleDateString('pt-BR')} ${scheduledDate.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}
+                                </div>
+                            </div>
+                            <button class="btn btn-danger btn-small" onclick="cancelScheduled('${item.id}')">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                    `;
+                });
+
+                list.innerHTML = html;
+            } catch (error) {
+                console.error('Load scheduled list error:', error);
+                list.innerHTML = '<p style="color: var(--danger);">Erro ao carregar agendamentos</p>';
+            }
+        }
+
+        // Cancel scheduled message
+        async function cancelScheduled(id) {
+            try {
+                await dbOperations.delete(STORES.SCHEDULED, id);
+                loadScheduledList();
+                showStatus('Agendamento cancelado', 'success');
+            } catch (error) {
+                console.error('Cancel scheduled error:', error);
+                showStatus('Erro ao cancelar agendamento', 'error');
+            }
+        }
+
+        // Load history list
+        async function loadHistoryList() {
+            const list = document.getElementById('history-list');
+            if (!list) return;
+
+            try {
+                const messages = await dbOperations.getAll(STORES.MESSAGES, 'date');
+                messages.reverse(); // Most recent first
+                
+                if (messages.length === 0) {
+                    list.innerHTML = '<p style="text-align: center; color: var(--gray-500);">Nenhuma mensagem enviada</p>';
+                    return;
+                }
+
+                let html = '';
+                messages.slice(0, 20).forEach(msg => {
+                    const date = new Date(msg.date);
+                    const situation = situations.find(s => s.id === msg.situation);
+                    
+                    html += `
+                        <div class="list-item">
+                            <div>
+                                <div class="list-item-title">${msg.name}</div>
+                                <div class="list-item-subtitle">
+                                    ${situation ? situation.title : msg.situation} • 
+                                    ${date.toLocaleDateString('pt-BR')}
+                                </div>
+                                <div style="font-size: 0.8rem; color: var(--gray-500); margin-top: 4px;">
+                                    ${msg.message.substring(0, 60)}...
+                                </div>
+                            </div>
+                            <i class="fas fa-check-circle" style="color: var(--success);"></i>
+                        </div>
+                    `;
+                });
+
+                list.innerHTML = html;
+            } catch (error) {
+                console.error('Load history list error:', error);
+                list.innerHTML = '<p style="color: var(--danger);">Erro ao carregar histórico</p>';
+            }
+        }
+
+        // Export templates
+        async function exportTemplates() {
+            try {
+                const templates = await dbOperations.getAll(STORES.TEMPLATES);
+                const blob = new Blob([JSON.stringify(templates, null, 2)], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `imobiconnect_templates_${new Date().toISOString().split('T')[0]}.json`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+
+                showStatus('Templates exportados', 'success');
+            } catch (error) {
+                console.error('Export templates error:', error);
+                showStatus('Erro ao exportar templates', 'error');
+            }
+        }
+
+        // Import templates
+        async function importTemplates() {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = '.json';
+            
+            input.onchange = async (e) => {
+                const file = e.target.files[0];
+                if (!file) return;
+
+                const reader = new FileReader();
+                
+                reader.onload = async (e) => {
+                    try {
+                        const templates = JSON.parse(e.target.result);
+                        
+                        // Clear existing templates
+                        await dbOperations.clear(STORES.TEMPLATES);
+                        
+                        // Import new templates
+                        for (const template of templates) {
+                            await dbOperations.add(STORES.TEMPLATES, template);
+                        }
+                        
+                        // Reload templates
+                        loadTemplates();
+                        loadTemplatesList();
+                        
+                        showStatus('Templates importados', 'success');
+                    } catch (error) {
+                        console.error('Import templates error:', error);
+                        showStatus('Erro ao importar templates', 'error');
+                    }
+                };
+                
+                reader.readAsText(file);
+            };
+
+            input.click();
+        }
+
+        // Check for scheduled messages every minute
+        setInterval(checkScheduledMessages, 60000);
+
+        // Service Worker registration for PWA
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js').catch(error => {
+                    console.log('ServiceWorker registration failed:', error);
+                });
+            });
+        }
+
+        // Make functions globally available
+        window.openModal = openModal;
+        window.closeModal = closeModal;
+        window.closeMenu = closeMenu;
+        window.clearAllData = clearAllData;
+        window.exportData = exportData;
+        window.importData = importData;
+        window.loadNextContact = loadNextContact;
+        window.insertVariable = insertVariable;
+        window.exportTemplates = exportTemplates;
+        window.importTemplates = importTemplates;
+        window.cancelScheduled = cancelScheduled;
+        window.loadTemplate = loadTemplate;
+    </script>
+</body>
+</html>
